@@ -288,7 +288,7 @@ Se você utilizar o CortexLab em sua pesquisa ou projeto acadêmico, por favor c
 
 ```bibtex
 @software{cortexlab2026,
-  author = {Oliveira, Samuel and Colaboradores da Residência em IA},
+  author = {Samuel Rodrigues},
   title = {CortexLab: Human Augmentation in Scientific Research via Specialized Multi-Agent Networks},
   year = {2026},
   url = {https://github.com/samucabsb/cortex-lab}
