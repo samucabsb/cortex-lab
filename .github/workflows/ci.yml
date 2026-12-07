@@ -60,6 +60,11 @@ jobs:
       - name: Install Node Dependencies
         run: npm ci || npm install
 
+      - name: TypeScript Check & Unit Tests
+        run: |
+          npx tsc --noEmit
+          npm test
+
       - name: Build Next.js Application
         run: npm run build
         env:

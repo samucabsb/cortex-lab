@@ -5,7 +5,7 @@ import { useLabStore } from "@/store/useLabStore";
 import { useReviewStream } from "@/hooks/useReviewStream";
 import { getReview } from "@/lib/api";
 import { PicoData, ScientistCardInfo, ScientistId } from "@/types";
-import { PixelLabRoom } from "@/components/spatial/PixelLabRoom";
+import { LabSpatialWrapper } from "@/components/spatial/presentation/LabSpatialWrapper";
 import { Step1PicoDefinition } from "@/components/steps/Step1PicoDefinition";
 import { AgentWorkflowTelemetry } from "@/components/steps/AgentWorkflowTelemetry";
 import { Step3Screening } from "@/components/steps/Step3Screening";
@@ -67,7 +67,7 @@ export default function CortexLabHomePage() {
   const hasByokKeys = hasHydrated && Boolean(byok.geminiApiKey || byok.groqApiKey);
 
   // Fetch snapshot from backend WITHOUT forcing abrupt screen cuts!
-  // Screen transitions are paced by the PixelLabRoom choreography milestone (or manual click).
+  // Screen transitions are paced by the LabSpatialWrapper choreography milestone (or manual click).
   const refreshSnapshot = useCallback(
     async (id: string) => {
       try {
@@ -124,7 +124,7 @@ export default function CortexLabHomePage() {
     refreshSnapshot(newReviewId);
   };
 
-  // Smooth milestone callback from PixelLabRoom: transitions only AFTER the visual act completes!
+  // Smooth milestone callback from LabSpatialWrapper: transitions only AFTER the visual act completes!
   const handleRoomMilestone = useCallback(
     (milestone: "screening_ready" | "bias_ready" | "prisma_ready") => {
       if (milestone === "screening_ready" || milestone === "bias_ready") {
@@ -136,7 +136,7 @@ export default function CortexLabHomePage() {
     [setWizardStep]
   );
 
-  // Compute unified Scientist statuses for the persistent PixelLabRoom
+  // Compute unified Scientist statuses for the persistent 2.5D LabSpatialWrapper
   const unifiedScientists = useMemo<Record<ScientistId, ScientistCardInfo>>(() => {
     const filledPico = [
       step1Preview.pico.population,
@@ -613,12 +613,19 @@ export default function CortexLabHomePage() {
         id="bancada-principal"
         className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6"
       >
-        {/* Persistent Pixel Art Operations Room (Never unmounts or cuts across steps!) */}
+        {/* Persistent 2.5D Interactive Research Laboratory */}
         <div className="max-w-5xl mx-auto">
-          <PixelLabRoom
+          <LabSpatialWrapper
             scientists={unifiedScientists}
             snapshot={snapshot}
             onMilestoneReached={handleRoomMilestone}
+            onRequestStageStep={(step) => setWizardStep(step)}
+            unlockedSteps={{
+              step1: true,
+              step2: isStep2Unlocked,
+              step3: isStep3Unlocked,
+              step4: isStep4Unlocked,
+            }}
             reducedMotion={a11y.reducedMotion}
           />
         </div>
